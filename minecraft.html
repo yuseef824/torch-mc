@@ -109,9 +109,9 @@ document.querySelectorAll('.order-btn').forEach(btn=>btn.addEventListener('click
 document.getElementById('closeCheckout').addEventListener('click',closeCheckout);
 checkoutModal.addEventListener('click',e=>{if(e.target===checkoutModal)closeCheckout();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCheckout();});
-function orderMessage(){if(!versionField.value.trim()){versionField.focus();versionField.reportValidity();return null;}return 'السلام عليكم، أريد طلب: '+selectedProduct+'%0Aإصدار Minecraft: '+versionField.value.trim()+'%0Aاسم اللاعب: '+(playerField.value.trim()||'غير محدد')+'%0Aطريقة الدفع المفضلة: '+paymentField.value+'%0Aأرجو تأكيد التوفر والسعر وطريقة الدفع.';}
-document.getElementById('sendTelegram').addEventListener('click',()=>{const msg=orderMessage();if(msg)window.open('https://t.me/torch_store?text='+encodeURIComponent(decodeURIComponent(msg.replace(/%0A/g,'\n'))),'_blank','noopener');});
-document.getElementById('sendDiscord').addEventListener('click',async()=>{const msg=orderMessage();if(!msg)return;const plain=decodeURIComponent(msg.replace(/%0A/g,'\n'));try{await navigator.clipboard.writeText(plain);}catch(e){}window.open('https://discord.gg/rtcMNb6Dua','_blank','noopener');alert('تم تجهيز تفاصيل الطلب ونسخها إذا كان المتصفح يسمح. الصق الرسالة داخل قناة الطلبات في Discord.');});
+function orderMessage(){if(!versionField.value.trim()){versionField.focus();versionField.reportValidity();return null;}return 'السلام عليكم، أريد طلب: '+selectedProduct+'\nإصدار Minecraft: '+versionField.value.trim()+'\nاسم اللاعب: '+(playerField.value.trim()||'غير محدد')+'\nطريقة الدفع المفضلة: '+paymentField.value+'\nأرجو تأكيد التوفر والسعر وطريقة الدفع.';}
+document.getElementById('sendTelegram').addEventListener('click',()=>{const msg=orderMessage();if(msg)window.open('https://t.me/torch_store?text='+encodeURIComponent(msg),'_blank','noopener');});
+document.getElementById('sendDiscord').addEventListener('click',async()=>{const msg=orderMessage();if(!msg)return;try{await navigator.clipboard.writeText(msg);}catch(e){}window.open('https://discord.gg/rtcMNb6Dua','_blank','noopener');alert('تم تجهيز تفاصيل الطلب ونسخها إذا كان المتصفح يسمح. الصق الرسالة داخل قناة الطلبات في Discord.');});
 
 </script>
 </body></html>
